@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>DEVTOOLS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>DEVTOOLS</h1>
+    <h2>Ferramentas úteis, rápidas e inteligentes para programadores</h2>
+  </header>
+  <div class="container">
+    <!-- Color Selector -->
+    <div class="card">
+      <h3>Color Selector</h3>
+      <div id="color-picker"></div>
+      <div class="color-result">Cor selecionada: <span id="colorValue">#ff0000</span></div>
+    </div>
+    <!-- Calculadora -->
+    <div class="card">
+      <h3>Calculadora</h3>
+      <input type="text" id="calcDisplay" readonly>
+      <div class="calc-btns">
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button onclick="insert('+')">+</button><br>
+        <button onclick="insert('4')">4</button>
+        <button onclick="insert('5')">5</button>
+        <button onclick="insert('6')">6</button>
+        <button onclick="insert('-')">-</button><br>
+        <button onclick="insert('7')">7</button>
+        <button onclick="insert('8')">8</button>
+        <button onclick="insert('9')">9</button>
+        <button onclick="insert('*')">*</button><br>
+        <button onclick="insert('0')">0</button>
+        <button onclick="clearCalc()">C</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="insert('/')">/</button>
+      </div>
+    </div>
+    <!-- Biblioteca Favoritas expansível -->
+    <div class="card" id="libraryCard">
+      <h3>Bibliotecas Favoritas</h3>
+      <input type="text" id="libName" placeholder="Nome ou link da biblioteca">
+      <button onclick="addLibrary()" style="margin-bottom:6px;">Salvar</button>
+      <ul id="libraryList"></ul>
+    </div>
+    <!-- Verificador de Contraste de Cores -->
+    <div class="card">
+      <h3>Verificador de Contraste</h3>
+      <div style="width:100%; margin-bottom:10px;">
+        <label>Fundo: <input type="color" id="bgColor" value="#1a1a1a"></label>
+        <label style="margin-left:8px;">Texto: <input type="color" id="fgColor" value="#fafafa"></label>
+      </div>
+      <div id="contrastExample" style="width:98%;padding:16px 7px;border-radius:8px;text-align:center;margin-bottom:8px;font-size:1.12em;">
+        Exemplo de texto legível
+      </div>
+      <div id="contrastResult" style="font-size:0.97em;margin-top:2px;"></div>
+    </div>
+    <!-- Cronômetro -->
+    <div class="card">
+      <h3>Cronômetro</h3>
+      <div style="font-size:2em; margin:18px 0;" id="timerDisplay">00:00:00</div>
+      <div>
+        <button class="timer-btn" onclick="startTimer()">Iniciar</button>
+        <button class="timer-btn" onclick="pauseTimer()">Pausar</button>
+        <button class="timer-btn" onclick="resetTimer()">Resetar</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/pickr.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
